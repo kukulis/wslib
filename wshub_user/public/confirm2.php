@@ -38,6 +38,30 @@ try {
                 transform: rotate(360deg);
             }
         }
+
+        .checkmark {
+            display: inline-block;
+            position: relative;
+            width: 1.25em;
+            height: 1.25em;
+            border-radius: 50%;
+            background: #2e9e44;
+            vertical-align: middle;
+            margin-right: 0.5em;
+        }
+
+        /* the tick: two borders of a small box, rotated */
+        .checkmark::after {
+            content: '';
+            position: absolute;
+            left: 0.45em;
+            top: 0.25em;
+            width: 0.25em;
+            height: 0.55em;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
     </style>
 </head>
 <body>
@@ -94,7 +118,9 @@ try {
 
             ClearE(checkResultEl);
             checkResultEl.appendChild(NewECT('p', '', 'Background check: ' + JSON.stringify(data)));
-            checkResultEl.appendChild(NewEC('span', 'spinner'));
+            const spinnerEl = NewEC('span', 'spinner');
+            spinnerEl.id = 'check-spinner';
+            checkResultEl.appendChild(spinnerEl);
             checkResultEl.appendChild(NewECT('p', '', 'Waiting for background check result (' + (CHECK_TIMEOUT_MS / 1000) + 's )...'));
 
             const counterEl = GetE('timer-counter')
@@ -189,7 +215,9 @@ try {
                 if (!timeouted) {
                     ClearE(checkResultEl);
                 }
-                checkResultEl.appendChild(NewECT('p', '', 'Background check result: ' + JSON.stringify(envelope.data)));
+                const resultEl = NewECT('p', '', 'Background check result: ' + JSON.stringify(envelope.data));
+                resultEl.prepend(NewEC('span', 'checkmark'));
+                checkResultEl.appendChild(resultEl);
             }
         };
     }
